@@ -2,6 +2,8 @@ import { AuthButton } from "@/components/auth/AuthButton";
 import { AuthInput } from "@/components/auth/AuthInput";
 import { colors } from "@/constants/styles";
 import { Foundation, Ionicons } from "@expo/vector-icons";
+import firestore from "@react-native-firebase/firestore";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -13,14 +15,36 @@ import {
   View,
 } from "react-native";
 export default function WelcomeScreen() {
-  const [selected, setSelected] = useState("male");
+  const router = useRouter();
+  const { uid } = useLocalSearchParams();
+  console.log("i am on question ", uid);
+  const [selected, setSelected] = useState({
+    gender: "male",
+    over65: "no",
+    physcalActivity: "doing",
+    jointPain: "nothing",
+    chronicDisease: "nothing",
+  });
   const [phone, setPhone] = useState("");
-
+  const updateUser = async () => {
+    await firestore().collection("users").doc(uid).set(
+      {
+        gender: selected.gender,
+        over65: selected.over65,
+        physcalActivity: selected.physcalActivity,
+        jointPain: selected.jointPain,
+        chronicDisease: selected.chronicDisease,
+        phone: phone,
+      },
+      { merge: true }
+    );
+  };
   return (
     <KeyboardAvoidingView
       style={{ flex: 1, backgroundColor: "white" }}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
+      <Stack.Screen options={{ headerShown: false }} />
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
@@ -63,10 +87,14 @@ export default function WelcomeScreen() {
                       style={styles.maleContainer}
                     >
                       <Foundation name="female-symbol" size={37} color="red" />
-                      <TouchableOpacity onPress={() => setSelected("female")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({ ...pre, gender: "female" }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "female"
+                            selected.gender === "female"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -84,10 +112,14 @@ export default function WelcomeScreen() {
                         size={37}
                         color="#50C8EF"
                       />
-                      <TouchableOpacity onPress={() => setSelected("male")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({ ...pre, gender: "male" }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "male"
+                            selected.gender === "male"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -121,12 +153,16 @@ export default function WelcomeScreen() {
                         className="text-[20px] font-normal"
                         style={{ color: colors.primaryDarker }}
                       >
-                        מתחת 65
+                        {/* מתחת 65 */}Below65
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("female")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({ ...pre, over65: "no" }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "female"
+                            selected.over65 === "no"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -143,12 +179,16 @@ export default function WelcomeScreen() {
                         className="text-[20px] font-normal"
                         style={{ color: colors.primaryDarker }}
                       >
-                        מעל 65
+                        {/* מעל 65 */}over65
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("male")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({ ...pre, over65: "yes" }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "male"
+                            selected.over65 === "yes"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -184,10 +224,17 @@ export default function WelcomeScreen() {
                       >
                         לא עושה
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("female")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({
+                            ...pre,
+                            physcalActivity: "notDoing",
+                          }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "female"
+                            selected.physcalActivity === "notDoing"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -206,10 +253,17 @@ export default function WelcomeScreen() {
                       >
                         עושה
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("male")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({
+                            ...pre,
+                            physcalActivity: "doing",
+                          }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "male"
+                            selected.physcalActivity === "doing"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -232,7 +286,7 @@ export default function WelcomeScreen() {
                     className="text-[20px] font-normal"
                     style={{ color: colors.primaryDarker }}
                   >
-                    כאבים במפרקים:
+                    {/* כאבים במפרקים: */}Joint pain:
                   </Text>
                   <View className="flex-row" style={styles.jointContianer}>
                     <View
@@ -243,12 +297,19 @@ export default function WelcomeScreen() {
                         className="text-[20px] font-normal"
                         style={{ color: colors.primaryDarker }}
                       >
-                        אין
+                        {/* אין */}nothing
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("female")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({
+                            ...pre,
+                            jointPain: "nothing",
+                          }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "female"
+                            selected.jointPain === "nothing"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -265,12 +326,19 @@ export default function WelcomeScreen() {
                         className="text-[20px] font-normal"
                         style={{ color: colors.primaryDarker }}
                       >
-                        יש
+                        {/* יש */}there is
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("male")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({
+                            ...pre,
+                            jointPain: "thereIs",
+                          }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "male"
+                            selected.jointPain === "thereIs"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -305,10 +373,17 @@ export default function WelcomeScreen() {
                       >
                         אין
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("female")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({
+                            ...pre,
+                            chronicDisease: "nothing",
+                          }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "female"
+                            selected.chronicDisease === "nothing"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -327,10 +402,17 @@ export default function WelcomeScreen() {
                       >
                         יש
                       </Text>
-                      <TouchableOpacity onPress={() => setSelected("male")}>
+                      <TouchableOpacity
+                        onPress={() =>
+                          setSelected((pre) => ({
+                            ...pre,
+                            chronicDisease: "thereIs",
+                          }))
+                        }
+                      >
                         <Ionicons
                           name={
-                            selected === "male"
+                            selected.chronicDisease === "thereIs"
                               ? "radio-button-on"
                               : "radio-button-off"
                           }
@@ -356,7 +438,10 @@ export default function WelcomeScreen() {
               <View style={styles.authButton}>
                 <AuthButton
                   title="המשך"
-                  onPress={() => {}}
+                  onPress={() => {
+                    updateUser();
+                    router.replace("/welcome");
+                  }}
                   variant="primary"
                   textStyle="text-xl"
                 />

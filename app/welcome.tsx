@@ -70,7 +70,8 @@ export default function WelcomeScreen() {
       <View className="absolute bottom-[5%] w-[321px] h-[53px]">
         <Pressable
           className="w-full h-full bg-[#74cede] rounded-lg shadow-md flex items-center justify-center"
-          onPress={() => router.push("/auth/register")}
+          // onPress={() => router.push("/auth/register")}
+          onPress={() => router.replace("/(app)/home")}
           accessibilityLabel="Start button"
           accessibilityRole="button"
         >

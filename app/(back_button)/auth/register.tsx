@@ -42,14 +42,18 @@ export default function RegisterScreen() {
         email,
         password
       );
+
       const { uid } = userCredential.user;
-      await firestore().collection("users").doc(uid).set({
+
+      const user = await firestore().collection("users").doc(uid).set({
         username,
         favoriteLessons: [],
         createdAt: Date.now(),
         isAdmin: false,
       });
-      router.replace("/home");
+
+      // router.replace("/home");
+      router.push({ pathname: "/auth/questionaire", params: { uid } });
       console.log("User signed up successfully!");
     } catch (err) {}
   }
