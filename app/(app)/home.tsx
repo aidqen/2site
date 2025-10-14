@@ -4,14 +4,18 @@ import { PageContainer } from "@/components/PageContainer";
 import { PromotionalContent } from "@/components/PromotionalContent";
 import { SectionPreview } from "@/components/SectionPreview";
 import { sections } from "@/constants/mockData";
+import { useAuth } from "@/context/AuthContext";
 import { useUser } from "@/hooks/useUser";
 import { deletePromotionalItem, fetchPromotionalItems, PromotionalItem } from "@/services/promotional.service";
+import { useFooterPadding } from "@/utils/footerUtils";
 import { router, Stack, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, SafeAreaView, View } from "react-native";
 
 export default function Home() {
    const { getUsername } = useUser()
+   const { isAdmin } = useAuth()
+   const { paddingBottom } = useFooterPadding()
    const [promotionalItems, setPromotionalItems] = useState<PromotionalItem[]>([]);
    console.log("🚀 ~ file: home.tsx:16 ~ promotionalItems:", promotionalItems)
    const [loading, setLoading] = useState(true);
@@ -89,14 +93,14 @@ export default function Home() {
    }
 
    return (
-      <SafeAreaView className="h-full bg-white pt-6 pb-0 overflow-x-visible">
+      <SafeAreaView className="flex-1 bg-white pt-6 pb-20 overflow-x-visible">
          <Stack.Screen options={{ headerShown: false }} />
-         <EditButton isEdit={isEdit} onPress={() => setIsEdit(!isEdit)} />
+         {isAdmin && <EditButton isEdit={isEdit} onPress={() => setIsEdit(!isEdit)} />}
 
          <PageContainer
             title={'שלום ' + getUsername()}
             description="הגיל לא עוצר את מי שממשיך לזוז"
-            plusBtnAction={() => router.push('/admin/form?isEdit=false&type=promotional')}
+            plusBtnAction={isAdmin ? () => router.push('/admin/form?isEdit=false&type=promotional') : undefined}
             
          >
             <View className="w-full">
@@ -112,9 +116,9 @@ export default function Home() {
                      />
                   )}
                   showsVerticalScrollIndicator={false}
-                  contentContainerStyle={{ gap: 20, paddingBottom: 20 }}
+                  contentContainerStyle={{ gap: 20, paddingBottom }}
                   ListFooterComponent={
-                     <View className="mt-0 mb-36">
+                     <View className="mt-0 mb-8">
                         {loading ? (
                            <View className="items-center justify-center p-10">
                               <ActivityIndicator size="large" color="#0000ff" />
@@ -126,6 +130,7 @@ export default function Home() {
                                  item={item}
                                  isEdit={isEdit}
                                  onDelete={handleDeletePress}
+                                 isAdmin={isAdmin}
                               />
                            ))
                         )}</View>

@@ -169,7 +169,7 @@ export default function WelcomeScreen() {
                           className="text-[20px] font-normal"
                           style={{ color: colors.primaryDarker }}
                         >
-                          {/* מתחת 65 */}Below65
+                          מתחת 65
                         </Text>
                         <TouchableOpacity
                           onPress={() =>
@@ -195,7 +195,7 @@ export default function WelcomeScreen() {
                           className="text-[20px] font-normal"
                           style={{ color: colors.primaryDarker }}
                         >
-                          {/* מעל 65 */}over65
+                          מעל 65
                         </Text>
                         <TouchableOpacity
                           onPress={() =>
@@ -313,7 +313,7 @@ export default function WelcomeScreen() {
                           className="text-[20px] font-normal"
                           style={{ color: colors.primaryDarker }}
                         >
-                          {/* אין */}nothing
+                          אין
                         </Text>
                         <TouchableOpacity
                           onPress={() =>

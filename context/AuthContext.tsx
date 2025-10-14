@@ -1,10 +1,11 @@
+import { auth, db } from '@/lib/firebase';
+import { AuthService } from '@/services/auth.service';
 import { FavoriteLesson } from '@/types';
-import type { FirebaseAuthTypes } from '@react-native-firebase/auth';
-import { getAuth, onAuthStateChanged } from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
+import { User as FirebaseUser, onAuthStateChanged } from 'firebase/auth';
+import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type User = FirebaseAuthTypes.User & {
+type User = FirebaseUser & {
   username?: string;
   favoriteLessons?: FavoriteLesson[];
   isAdmin?: boolean;
@@ -55,7 +56,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   console.log("🚀 ~ AuthProvider ~ user:", user)
   const [isLoading, setIsLoading] = useState(true);
-  const auth = getAuth();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
@@ -77,24 +77,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, []);
 
-  const fetchUserData = async (firebaseUser: FirebaseAuthTypes.User): Promise<User> => {
+  const fetchUserData = async (firebaseUser: FirebaseUser): Promise<User> => {
     try {
-      const userDoc = await firestore()
-      .collection('users')
-      .doc(firebaseUser.uid)
-      .get();
+      const userDocRef = doc(db, 'users', firebaseUser.uid);
+      const userDoc = await getDoc(userDocRef);
 
-      const favoriteLessonsDoc = await firestore()
-      .collection('users')
-      .doc(firebaseUser.uid)
-      .collection('favoriteLessons')
-      .get();
-      
+      const favoriteLessonsRef = collection(db, 'users', firebaseUser.uid, 'favoriteLessons');
+      const favoriteLessonsSnapshot = await getDocs(favoriteLessonsRef);
       
       if (userDoc.exists()) {
         const userData = userDoc.data();
         console.log("🚀 ~ fetchUserData ~ userData:", userData)
-        const favoriteLessons = favoriteLessonsDoc.docs.map(doc => doc.data())
+        const favoriteLessons = favoriteLessonsSnapshot.docs.map(doc => doc.data())
         const simplifiedUser = getUserSummary(firebaseUser as User);
         
         const enhancedUser = {
@@ -115,7 +109,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const getUserSummary = (user: FirebaseAuthTypes.User | User): UserSummary => {
+  const getUserSummary = (user: FirebaseUser | User): UserSummary => {
     return {
       uid: user.uid,
       email: user.email,
@@ -147,8 +141,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
-      await auth.signOut();
-      setUser(null);
+      const result = await AuthService.signOut();
+      if (result.success) {
+        setUser(null);
+      } else {
+        console.error('Error signing out:', result.error);
+      }
     } catch (error) {
       console.error('Error signing out:', error);
     }

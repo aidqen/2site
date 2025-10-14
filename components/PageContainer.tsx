@@ -1,5 +1,5 @@
 import { colors } from "@/constants/styles";
-import { useUser } from "@/hooks/useUser";
+import { useAuth } from "@/context/AuthContext";
 import { usePathname } from "expo-router";
 import { ReactNode, useEffect, useState } from "react";
 import { Text, View } from "react-native";
@@ -22,7 +22,7 @@ export function PageContainer({
   gap = 10,
   plusBtnAction
 }: PageContainerProps) {
-  const { isAdmin } = useUser()
+  const { isAdmin } = useAuth()
   const [isHome, setIsHome] = useState(false)
   const pathname = usePathname();
 
@@ -33,8 +33,8 @@ export function PageContainer({
   
   return (
     <View
-      style={{ flex: 1, paddingHorizontal: 24, paddingBottom, gap }}    // px-6
-      className="flex-1 items-center justify-start pb-10 overflow-x-visible"
+      style={{ flex: 1, paddingHorizontal: 24, paddingBottom: paddingBottom, gap }}    // px-6
+      className="flex-1 items-center justify-start overflow-x-visible"
     >
       {(title || description) && (
         <View

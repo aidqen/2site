@@ -19,7 +19,7 @@ export const PlusButton: React.FC<PlusButtonProps> = ({ onPress }) => {
         style={{ borderColor: colors.primaryDarker, backgroundColor: colors.primaryDarker }}
         onPress={onPress ? onPress : () => {}}
       >
-        <Ionicons name="add" size={35} color={'white'} />
+        <Ionicons name="add" size={35} color={'white'} /> 
       </TouchableOpacity>
     </TouchableOpacity>
   );

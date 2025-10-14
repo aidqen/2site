@@ -11,6 +11,7 @@ interface PromotionalContentProps {
   buttonText?: string;
   isEdit?: boolean;
   onDelete?: (id: string) => void;
+  isAdmin?: boolean;
 }
 
 /**
@@ -20,7 +21,8 @@ export function PromotionalContent({
   item,
   buttonText = "למידע נוסף",
   isEdit = false,
-  onDelete
+  onDelete,
+  isAdmin = false
 }: PromotionalContentProps) {
   const [imgUrl, setImgUrl] = useState('')
   useEffect(() => {
@@ -38,6 +40,14 @@ export function PromotionalContent({
       });
     }
   }
+
+  const handleCardPress = () => {
+    // Only admins can edit, regular users can only click the button to open link
+    if (isAdmin) {
+      router.push(`/admin/form?type=promotional&id=${item.id}&isEdit=true`);
+    }
+    // Regular users: do nothing on card press, they can only click the button
+  }
   
   const handleDeletePress = () => {
     if (onDelete && item.id) {
@@ -46,7 +56,11 @@ export function PromotionalContent({
   }
 
   return (
-    <TouchableOpacity onPress={() => router.push(`/admin/form?type=promotional&id=${item.id}&isEdit=true`)} className="rounded-2xl shadow-md w-full bg-white overflow-hidden mb-36" >
+    <TouchableOpacity 
+      onPress={handleCardPress} 
+      className={`rounded-2xl shadow-md w-full bg-white overflow-hidden mb-8 ${!isAdmin ? 'opacity-100' : ''}`}
+      disabled={!isAdmin}
+    >
       <View className="relative">
         <Image
           source={{ uri: imgUrl }}
@@ -54,7 +68,7 @@ export function PromotionalContent({
           resizeMode="cover"
           accessibilityLabel={item.name}
         />
-        {isEdit && (
+        {isEdit && isAdmin && (
           <TouchableOpacity 
             onPress={handleDeletePress}
             className="absolute right-3 top-3 z-10 p-2"

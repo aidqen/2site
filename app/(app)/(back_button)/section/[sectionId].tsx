@@ -8,6 +8,7 @@ import { sections } from "@/constants/mockData";
 import { deleteCategory, fetchCategoriesBySectionId } from "@/services/category.service";
 import { SET_SELECTED_CATEGORY } from "@/store/reducer";
 import { Category, Section } from "@/types";
+import { useFooterPadding } from "@/utils/footerUtils";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { FlatList, SafeAreaView, View } from "react-native";
@@ -16,6 +17,7 @@ import { useDispatch } from "react-redux";
 export default function SectionDetails() {
   const { sectionId } = useLocalSearchParams();
   const dispatch = useDispatch()
+  const { paddingBottom } = useFooterPadding()
 
   const [section, setSection] = useState<Section | null>(null);
   const [categories, setCategories] = useState<Category[] | undefined>();
@@ -164,7 +166,7 @@ export default function SectionDetails() {
               />
             )}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ gap: 20, paddingBottom: 60 }} // Increased bottom padding
+            contentContainerStyle={{ gap: 20, paddingBottom }} // Dynamic footer padding
           />
         </View>
       </PageContainer>

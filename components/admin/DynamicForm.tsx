@@ -1,3 +1,4 @@
+import { ScrollablePageWrapper } from '@/components/ScrollablePageWrapper';
 import { MainButton } from '@/components/ui/MainButton';
 import { getFormConfig } from '@/constants/forms/formConfig';
 import { getFormTitle, getInitialFormState } from '@/constants/forms/formOptions';
@@ -9,7 +10,7 @@ import { FormData, FormType } from '@/types/forms';
 
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import { FormFieldRenderer } from './form/FormFieldRenderer';
@@ -117,10 +118,9 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
       </View>
 
       {/* Form Fields */}
-      <ScrollView
+      <ScrollablePageWrapper
         className="flex-1"
-        nestedScrollEnabled={true}
-        contentContainerStyle={{ paddingBottom: 20 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 16 }}
       >
         {formFields.map(field => (
           <FormFieldRenderer
@@ -135,24 +135,22 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
             setSelectedSection={setSelectedSection}
           />
         ))}
-      </ScrollView>
-
-      {/* Form Footer with Submit Button */}
-      <View style={{
-        position: 'absolute',
-        bottom: 68,
-        left: 16,
-        right: 16,
-        alignItems: 'center'
-      }}>
-        <MainButton
-          title={submitButtonText}
-          variant="filled"
-          color={colors.secondary}
-          onPress={handleSubmit}
-          containerStyle={{ marginVertical: 16, height: 47 }}
-        />
-      </View>
+        
+        {/* Form Footer with Submit Button */}
+        <View style={{
+          alignItems: 'center',
+          marginTop: 20,
+          marginBottom: 20
+        }}>
+          <MainButton
+            title={submitButtonText}
+            variant="filled"
+            color={colors.secondary}
+            onPress={handleSubmit}
+            containerStyle={{ marginVertical: 16, height: 47 }}
+          />
+        </View>
+      </ScrollablePageWrapper>
     </SafeAreaView>
   );
 };

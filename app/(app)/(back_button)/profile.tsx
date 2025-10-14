@@ -45,12 +45,12 @@ export default function ProfilePage() {
         {
             title: "אימונים מועדפים",
             variant: "filled",
-            onPress: () => {}
+            onPress: () => router.push('/favorites')
         },
         {
             title: "פרטי משתמש",
             variant: "filled",
-            onPress: () => {}
+            onPress: () => router.push('/user-profile')
         }
     ];
     

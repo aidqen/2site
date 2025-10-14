@@ -26,7 +26,7 @@ export function SocialLoginButtons({
 
   return (
     <View className="w-full items-center mt-6">
-      <Text className="font-semibold text-sm text-[#6A707C] mb-4">Or Login with</Text>
+      <Text className="font-semibold text-sm text-[#6A707C] mb-4">או התחבר עם</Text>
       <View className="flex-row justify-between w-full px-2">
         {socialButtons.map((button) => (
           <TouchableOpacity 

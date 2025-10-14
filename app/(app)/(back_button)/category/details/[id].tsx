@@ -7,6 +7,7 @@ import { SectionPreview } from '@/components/SectionPreview';
 import { deleteLesson } from '@/services/lesson.service';
 import { SET_CATEGORY_LESSONS } from '@/store/reducer';
 import { Lesson } from '@/types';
+import { useFooterPadding } from '@/utils/footerUtils';
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { FlatList, View } from 'react-native';
@@ -16,6 +17,7 @@ export default function CategoryDetails() {
     const { id } = useLocalSearchParams<{ id: string }>();
     const router = useRouter();
     const dispatch = useDispatch();
+    const { paddingBottom } = useFooterPadding();
     const category = useSelector((state: any) => state.selectedCategory)
     const lessons = useSelector((state:any) => state.categoryLessons)
     console.log("🚀 ~ CategoryDetails ~ lessons:", lessons)
@@ -144,7 +146,7 @@ export default function CategoryDetails() {
                                 />
                             )}
                             showsVerticalScrollIndicator={false}
-                            contentContainerStyle={{ gap: 20, paddingBottom: 60 }}
+                            contentContainerStyle={{ gap: 20, paddingBottom }}
                         />
                     ) : (
                         <ErrorState message="לא נמצאו שיעורים בקטגוריה זו" />

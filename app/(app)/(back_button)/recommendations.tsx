@@ -1,4 +1,3 @@
-import { BackButton } from "@/components/BackButton";
 import { footerNoteText, principleSections, recommendationCards } from "@/constants/recommendationData";
 import { colors } from "@/constants/styles";
 import { LinearGradient } from "expo-linear-gradient";
@@ -39,7 +38,7 @@ export default function RecommendationsPage() {
             {/* Hero Image */}
             <View style={{ height: 300, marginTop: -insets.top }}>
                 <Image
-                    source={{ uri: "https://res.cloudinary.com/di6tqrg5y/image/upload/v1751113343/4_1_no5ofb.png" }}
+                    source={{ uri: "https://firebasestorage.googleapis.com/v0/b/dafna-caspi.firebasestorage.app/o/recomendation.png?alt=media&token=7fafaa77-4bc3-48b9-8475-8a17338f427f" }}
                     style={{
                         position: 'absolute',
                         top: 0,
@@ -50,9 +49,9 @@ export default function RecommendationsPage() {
                     resizeMode="cover"
                 />
 
-                <View style={{ position: 'absolute', top: insets.top, left: 0, zIndex: 10 }}>
+                {/* <View style={{ position: 'absolute', top: insets.top, left: 0, zIndex: 10 }}>
                     <BackButton />
-                </View>
+                </View> */}
 
                 {/* Gradient Overlay */}
                 <View style={{

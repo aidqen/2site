@@ -13,7 +13,20 @@ export const uploadImageToStorage = async (
 ): Promise<{ status: string; imagePath: string | null }> => {
   try {
     const randomId = Math.random().toString(36).substring(2, 15);
-    const filename = `${randomId}_${Date.now()}.jpg`;
+    
+    // Extract file extension from URI
+    const uriParts = uri.split('.');
+    const fileExtension = uriParts[uriParts.length - 1].toLowerCase();
+    
+    // Determine the appropriate extension based on common formats
+    let extension = 'jpg'; // default
+    if (['mp4', 'mov', 'avi', 'mkv', 'webm', 'm4v'].includes(fileExtension)) {
+      extension = fileExtension;
+    } else if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic'].includes(fileExtension)) {
+      extension = fileExtension;
+    }
+    
+    const filename = `${randomId}_${Date.now()}.${extension}`;
     const storagePath = `${folder}/${filename}`;
     
     const uploadUri = uri;

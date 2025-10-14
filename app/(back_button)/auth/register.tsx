@@ -3,11 +3,7 @@ import { AuthFooter } from "@/components/auth/AuthFooter";
 import { AuthInput } from "@/components/auth/AuthInput";
 import { SocialLoginButtons } from "@/components/auth/SocialLoginButtons";
 import { colors } from "@/constants/styles";
-import {
-  createUserWithEmailAndPassword,
-  getAuth,
-} from "@react-native-firebase/auth";
-import firestore from "@react-native-firebase/firestore";
+import { AuthService } from "@/services/auth.service";
 import { Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useState } from "react";
@@ -21,7 +17,7 @@ export default function RegisterScreen() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const auth = getAuth();
+
 
   async function signUpWithEmail() {
     if (!username || !email || !password || !confirmPassword) {
@@ -36,27 +32,57 @@ export default function RegisterScreen() {
       );
       return;
     }
-    try {
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
 
-      const { uid } = userCredential.user;
+    if (password !== confirmPassword) {
+      Alert.alert("Error", "Passwords do not match");
+      return;
+    }
 
-      const user = await firestore().collection("users").doc(uid).set({
-        username,
-        favoriteLessons: [],
-        createdAt: Date.now(),
-        isAdmin: false,
-      });
+    if (password.length < 6) {
+      Alert.alert("Error", "Password must be at least 6 characters long");
+      return;
+    }
 
-      // router.replace("/home");
-      router.push({ pathname: "/auth/questionaire", params: { uid } });
+    setLoading(true);
+    const result = await AuthService.signUpWithEmail(email, password, username);
+    
+    if (result.success) {
       console.log("User signed up successfully!");
-    } catch (err) {}
+      router.push({ pathname: "/auth/questionaire", params: { uid: result.user?.uid } });
+    } else {
+      Alert.alert("Sign Up Error", result.error || "Sign up failed");
+    }
+    
+    setLoading(false);
   }
+
+  async function handleFacebookLogin() {
+    setLoading(true);
+    const result = await AuthService.signInWithFacebook();
+    
+    if (result.success) {
+      console.log("User signed in with Facebook!");
+      router.replace("/home");
+    } else {
+      Alert.alert("Error", result.error || "Facebook login failed");
+    }
+    
+    setLoading(false);
+  }
+
+  const handleGoogleLogin = async () => {
+    setLoading(true);
+    const result = await AuthService.signInWithGoogle();
+    
+    if (result.success) {
+      console.log("User signed in with Google!");
+      router.replace("/home");
+    } else {
+      Alert.alert("Error", result.error || "Google sign in failed");
+    }
+    
+    setLoading(false);
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -116,7 +142,10 @@ export default function RegisterScreen() {
           />
         </View>
 
-        <SocialLoginButtons />
+        <SocialLoginButtons 
+          onGooglePress={handleGoogleLogin}
+          onFacebookPress={handleFacebookLogin}
+        />
 
         <AuthFooter type="register" />
       </View>
