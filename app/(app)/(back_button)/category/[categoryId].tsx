@@ -65,7 +65,27 @@ export default function CategoryDetails() {
   }
 
   function navigateToLesson() {
-    router.push({ pathname: '/lesson/[lessonId]', params: { lessonId: lessons.find((lesson: Lesson) => lesson.index === 1)?.id } })
+    console.log("lessons array:", lessons);
+    console.log("lessons length:", lessons?.length);
+    
+    if (!lessons || lessons.length === 0) {
+      console.log("No lessons available");
+      // You could show an alert here if needed
+      // Alert.alert("אין שיעורים זמינים", "לא נמצאו שיעורים בקטגוריה זו");
+      return;
+    }
+    
+    console.log("lessons with indexes:", lessons?.map((lesson: Lesson) => ({ id: lesson.id, index: lesson.index, name: lesson.name })));
+    
+    // Since lessons are ordered by index in fetchLessonsByCategory, the first lesson in the array should be the first lesson
+    const firstLesson = lessons[0];
+    console.log("firstLesson (from array[0]):", firstLesson);
+    
+    if (firstLesson) {
+      router.push(`/lesson/${firstLesson.id}`);
+    } else {
+      console.log("No lessons found to navigate to");
+    }
   }
 
   if (loading) {
@@ -143,9 +163,13 @@ export default function CategoryDetails() {
           <View className="mt-10 gap-2">
             <TouchableOpacity
               className="rounded-md py-3 mb-2"
-              style={{ backgroundColor: colors.primaryDarker }}
+              style={{ 
+                backgroundColor: (lessons && lessons.length > 0) ? colors.primaryDarker : '#ccc',
+                opacity: (lessons && lessons.length > 0) ? 1 : 0.6
+              }}
               activeOpacity={0.8}
               onPress={navigateToLesson}
+              disabled={!lessons || lessons.length === 0}
             >
               <Text
                 className="text-white text-center font-bold text-[23px]"

@@ -8,7 +8,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Image, Text, TouchableOpacity, View } from "react-native";
-// import CastContext, { CastButton, CastState, useCastSession, useCastState, useRemoteMediaClient } from "react-native-google-cast";
+import CastContext from "react-native-google-cast";
 import Orientation from 'react-native-orientation-locker';
 import Video, { VideoRef } from "react-native-video";
 import { useSelector } from "react-redux";
@@ -101,11 +101,11 @@ export default function LessonPage() {
     function changeMediaState(key: string, value: boolean | string) {
         setMediaState(prev => ({ ...prev, [key]: value }));
     }
-    // const castToTV = async () => {
-    //     const shown = await CastContext.showCastDialog()
-    //     console.log("🚀 ~ castToTV ~ shown:", shown)
+    const castToTV = async () => {
+        const shown = await CastContext.showCastDialog()
+        console.log("🚀 ~ castToTV ~ shown:", shown)
 
-    // };
+    };
 
     function isLessonFavorite() {
         const favoriteLessons = user?.favoriteLessons
@@ -159,7 +159,7 @@ export default function LessonPage() {
         const nextLesson = categoryLessons?.find((lesson: Lesson) => lesson.index === nextIndex);
 
         if (nextLesson) {
-            router.push({ pathname: `/lesson/[lessonId]`, params: { lessonId: nextLesson.id } });
+            router.push(`/lesson/${nextLesson.id}`);
         }
     }
 
@@ -254,7 +254,7 @@ export default function LessonPage() {
                     className="rounded-md py-3 mb-3"
                     style={{ backgroundColor: colors.primaryDarker }}
                     activeOpacity={0.8}
-                    // onPress={castToTV}
+                    onPress={castToTV}
                 >
                     <Text
                         className="text-white text-center font-bold text-[23px]"
