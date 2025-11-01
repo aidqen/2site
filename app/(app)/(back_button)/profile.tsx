@@ -3,7 +3,7 @@ import { colors } from '@/constants/styles';
 import { useUser } from '@/hooks/useUser';
 import { useRouter } from 'expo-router';
 import React from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, Linking, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type ButtonItem = {
@@ -58,12 +58,12 @@ export default function ProfilePage() {
         {
             title: "מידע על האפליקציה",
             variant: "filled",
-            onPress: () => {}
+            onPress: () => Linking.openURL('https://active60.co.il')
         },
         {
             title: "תמיכה",
             variant: "filled",
-            onPress: () => {}
+            onPress: () => Linking.openURL('https://active60.co.il/support')
         }
     ];
 
@@ -73,7 +73,7 @@ export default function ProfilePage() {
     }
 
     return (
-        <SafeAreaView className="hi flex-1 bg-white" style={{ paddingHorizontal: 36, paddingVertical: 132 }}>
+        <SafeAreaView className="hi flex-1 bg-white" style={{ paddingHorizontal: 36, paddingVertical: 20 }}>
             <View className="flex-1">
                 <View className="flex-row items-center mb-4">
                     <Text

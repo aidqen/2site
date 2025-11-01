@@ -7,18 +7,23 @@ import { FavoriteLesson, Lesson } from "@/types";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Image, Text, TouchableOpacity, View } from "react-native";
-import CastContext from "react-native-google-cast";
+import { Alert, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import CastContext, { CastState, useCastState } from "react-native-google-cast";
 import Orientation from 'react-native-orientation-locker';
 import Video, { VideoRef } from "react-native-video";
 import { useSelector } from "react-redux";
 
+import {
+    useCastSession,
+    useRemoteMediaClient
+} from 'react-native-google-cast';
+
 export default function LessonPage() {
     const router = useRouter()
-    // const client = useRemoteMediaClient();
-    // const session = useCastSession()
-    // const castState = useCastState()
-    // console.log("🚀 ~ LessonPage ~ client:", client)
+    const client = useRemoteMediaClient();
+    const session = useCastSession()
+    const castState = useCastState()
+    console.log("🚀 ~ LessonPage ~ client:", client)
 
     const { lessonId } = useLocalSearchParams();
     const videoRef = useRef<VideoRef>(null)
@@ -40,31 +45,45 @@ export default function LessonPage() {
     const [isFavorite, setIsFavorite] = useState(false)
     const [loading, setLoading] = useState(true)
 
-    // useEffect(() => {
-    //     play()
-    // }, [client])
+    useEffect(() => {
+        play()
+    }, [client])
 
-    // const play = async () => {
-    //     if (castState === CastState.CONNECTED && client && lesson && lesson.videoUrl) {
-    //       await client.loadMedia({
-    //         mediaInfo: {
-    //           contentUrl: lesson.videoUrl,
-    //           contentType: 'video/mp4',
-    //         //   metadata: { title: 'My Video' },
-    //         },
-    //         autoplay: true,
-    //       })
-    //     }
-    //   }
+    const play = async () => {
+        if (castState === CastState.CONNECTED && client && lesson && lesson.videoUrl) {
+          await client.loadMedia({
+            mediaInfo: {
+              contentUrl: lesson.videoUrl,
+              contentType: 'video/mp4',
+            //   metadata: { title: 'My Video' },
+            },
+            autoplay: true,
+          })
+        }
+      }
     
 
+    // Enable Next when the current lesson isn't the last in the loaded list
     useEffect(() => {
-        if (Number(index) < Number(categoryLessons.length)) {
-            setNextBtnEnabled(true)
-        } else {
-            setNextBtnEnabled(false)
+        const currentId = Array.isArray(lessonId) ? lessonId[0] : (lessonId as string | undefined);
+        const isArray = Array.isArray(categoryLessons);
+        console.log('NEXT_DEBUG currentId:', currentId);
+        console.log('NEXT_DEBUG isArray:', isArray);
+        console.log('NEXT_DEBUG length:', isArray ? categoryLessons.length : 'n/a');
+        if (!currentId || !isArray) {
+            console.log('NEXT_DEBUG enabled -> false (missing currentId or lessons)');
+            setNextBtnEnabled(false);
+            return;
         }
-    }, [categoryLessons, index])
+        const ids = categoryLessons.map((l: Lesson) => l.id);
+        const pos = categoryLessons.findIndex((l: Lesson) => l.id === currentId);
+        const enabled = pos > -1 && pos < categoryLessons.length - 1;
+        console.log('NEXT_DEBUG ids:', ids);
+        console.log('NEXT_DEBUG pos:', pos);
+        console.log('NEXT_DEBUG enabled ->', enabled);
+        console.log('NEXT_DEBUG nextBtnEnabled state will be:', enabled);
+        setNextBtnEnabled(enabled);
+    }, [categoryLessons, lessonId])
 
 
     useFocusEffect(
@@ -101,11 +120,101 @@ export default function LessonPage() {
     function changeMediaState(key: string, value: boolean | string) {
         setMediaState(prev => ({ ...prev, [key]: value }));
     }
-    const castToTV = async () => {
-        const shown = await CastContext.showCastDialog()
-        console.log("🚀 ~ castToTV ~ shown:", shown)
 
-    };
+    const castToTV = async () => {
+        try {
+          console.log('CAST ▶️ pressed');
+          console.log('CAST state:', castState);
+          console.log('CAST session:', session);
+          console.log('CAST client:', client);
+          console.log('CAST lessonId:', lessonId);
+          console.log('CAST lesson?.videoUrl:', lesson?.videoUrl);
+
+          if (!lesson?.videoUrl) {
+            console.warn('CAST abort: no lesson.videoUrl');
+            Alert.alert('Error', 'Video URL is missing');
+            return;
+          }
+
+          if (!client) {
+            console.log('CAST: no client, opening Cast dialog…');
+            const shown = await CastContext.showCastDialog();
+            console.log('CAST dialog shown:', shown);
+            if (!shown) {
+              Alert.alert(
+                'No device found',
+                'No Chromecast found. Ensure phone and Chromecast are on the same Wi‑Fi.'
+              );
+            }
+            return;
+          }
+
+          console.log('CAST: client available, resolving storage URL…');
+          const videoUrl = await getStorageDownloadUrl(lesson.videoUrl);
+          console.log('CAST resolved videoUrl:', videoUrl);
+
+          const mediaInfo = {
+            contentUrl: videoUrl,
+            contentType: 'video/mp4',
+          } as const;
+
+          console.log('CAST loading media with mediaInfo:', mediaInfo);
+          const loadRes = await client.loadMedia({
+            mediaInfo,
+            autoplay: true,
+          });
+          console.log('CAST loadMedia result:', loadRes);
+          Alert.alert('Success', 'Casting started on TV!');
+        } catch (error) {
+          console.error('CAST error:', error);
+          Alert.alert('Error', 'Unable to cast video');
+        }
+      };
+
+      
+
+    // const castToTV = async () => {
+    //     try {
+    //         console.log("🚀 ~ castToTV ~ castState:", castState);
+    //         console.log("🚀 ~ castToTV ~ session:", session);
+    //         console.log("🚀 ~ castToTV ~ client:", client);
+            
+    //         // Check if already connected
+    //         if (session && client && lesson?.videoUrl) {
+    //             // Already connected, just load the media
+    //             try {
+    //                 const videoUrl = await getStorageDownloadUrl(lesson.videoUrl);
+    //                 await client.loadMedia({
+    //                     mediaInfo: {
+    //                         contentUrl: videoUrl,
+    //                         contentType: 'video/mp4',
+    //                     },
+    //                     autoplay: true,
+    //                 });
+    //                 Alert.alert('הצלחה', 'הסרטון מוקרן כעת על הטלוויזיה');
+    //             } catch (error) {
+    //                 console.error("Error loading media:", error);
+    //                 Alert.alert('שגיאה', 'שגיאה בטעינת הסרטון להקרנה');
+    //             }
+    //             return;
+    //         }
+            
+    //         // Try to show cast dialog to connect to a device
+    //         const shown = await CastContext.showCastDialog();
+    //         console.log("🚀 ~ castToTV ~ dialog shown:", shown);
+            
+    //         if (!shown) {
+    //             // Dialog didn't show - likely no devices available or SDK issue
+    //             Alert.alert(
+    //                 'אין מכשיר זמין',
+    //                 'לא נמצא מכשיר Chromecast ברשת. ודא שהמכשיר והטלפון באותה רשת WiFi.'
+    //             );
+    //         }
+    //     } catch (error) {
+    //         console.error("🚀 ~ castToTV ~ error:", error);
+    //         Alert.alert('שגיאה', 'שגיאה בהקרנה למסך גדול');
+    //     }
+    // };
 
     function isLessonFavorite() {
         const favoriteLessons = user?.favoriteLessons
@@ -153,13 +262,14 @@ export default function LessonPage() {
     };
 
     function navigateToNextLesson() {
-        const currentIndex = Number(Array.isArray(index) ? index[0] : index);
-        const nextIndex = currentIndex + 1;
-
-        const nextLesson = categoryLessons?.find((lesson: Lesson) => lesson.index === nextIndex);
-
+        if (!Array.isArray(categoryLessons)) return;
+        const currentId = Array.isArray(lessonId) ? lessonId[0] : (lessonId as string | undefined);
+        if (!currentId) return;
+        const pos = categoryLessons.findIndex((l: Lesson) => l.id === currentId);
+        const nextLesson = pos > -1 ? categoryLessons[pos + 1] : undefined;
+        console.log('NEXT_DEBUG navigate pos:', pos, 'nextLessonId:', nextLesson?.id);
         if (nextLesson) {
-            router.push(`/lesson/${nextLesson.id}`);
+            router.push({ pathname: `/lesson/[lessonId]`, params: { lessonId: nextLesson.id } });
         }
     }
 
@@ -194,9 +304,15 @@ export default function LessonPage() {
     }
 
 
+    console.log('NEXT_DEBUG render - nextBtnEnabled:', nextBtnEnabled);
+    
     return (
-        <View className="flex-1 justify-between bg-white py-16 px-4">
+        <View className="flex-1 bg-white">
             <EditButton onPress={navigateToEditLesson} />
+            <ScrollView
+                contentContainerStyle={{ paddingTop: 64, paddingHorizontal: 16, paddingBottom: 300 }}
+                showsVerticalScrollIndicator={false}
+            >
             <View className="w-full items-center mb-5">
                 <Text className="text-2xl font-bold text-center rtl:text-right" style={{ color: colors.primaryDarker }}>
                     {category?.name}
@@ -248,7 +364,7 @@ export default function LessonPage() {
                 </View>
             </View>
 
-            <View className="mt-[2%] mb-[25%] px-5 gap-1">
+            <View className="mt-[2%] mb-8 px-5 gap-1">
                     {/* <CastButton style={{display: 'none'}}/> */}
                 <TouchableOpacity
                     className="rounded-md py-3 mb-3"
@@ -279,13 +395,28 @@ export default function LessonPage() {
                 </TouchableOpacity>
             </View>
 
-            {nextBtnEnabled && <TouchableOpacity
-                className="absolute bottom-16 left-1/2 -translate-x-1/2 items-center mb-6 flex-row justify-center"
-                onPress={navigateToNextLesson}
-            >
-                <Ionicons name="chevron-back" size={20} color={'#576697'} />
-                <Text className="font-extrabold text-2xl" style={{ color: '#576697' }}>הבא </Text>
-            </TouchableOpacity>}
+            </ScrollView>
+
+            {nextBtnEnabled && (
+                <TouchableOpacity
+                    style={{
+                        position: 'absolute',
+                        bottom: 120,
+                        alignSelf: 'center',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        zIndex: 100
+                    }}
+                    onPress={() => {
+                        console.log('NEXT_DEBUG: Button pressed!');
+                        navigateToNextLesson();
+                    }}
+                >
+                    <Ionicons name="chevron-back" size={20} color={'#576697'} />
+                    <Text className="font-extrabold text-2xl" style={{ color: '#576697' }}>הבא </Text>
+                </TouchableOpacity>
+            )}
         </View>
     );
 }

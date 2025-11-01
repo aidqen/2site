@@ -5,7 +5,7 @@ import { Stack } from "expo-router";
 import { reloadAsync } from "expo-updates";
 import React from "react";
 import { I18nManager } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Provider } from "react-redux";
 import "./globals.css";
 
@@ -19,17 +19,19 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AuthProvider>
         <Provider store={store}>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: "white" },
-              animation: "slide_from_right",
-              presentation: "card",
-              animationDuration: 200,
-              gestureEnabled: true,
-              gestureDirection: "horizontal",
-            }}
-          />
+          <SafeAreaView style={{ flex: 1, backgroundColor: "white" }} edges={["top"]}>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: "white" },
+                animation: "slide_from_right",
+                presentation: "card",
+                animationDuration: 200,
+                gestureEnabled: true,
+                gestureDirection: "horizontal",
+              }}
+            />
+          </SafeAreaView>
         </Provider>
       </AuthProvider>
     </SafeAreaProvider>

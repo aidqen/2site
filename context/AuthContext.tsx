@@ -9,6 +9,7 @@ type User = FirebaseUser & {
   username?: string;
   favoriteLessons?: FavoriteLesson[];
   isAdmin?: boolean;
+  phone?: string | null;
 };
 
 type UserSummary = {
@@ -26,6 +27,7 @@ type UserSummary = {
   username?: string;
   favoriteLessons?: FavoriteLesson[];
   isAdmin?: boolean;
+  phone?: string | null;
 };
 
 interface AuthContextType {
@@ -96,6 +98,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           username: userData?.username,
           favoriteLessons,
           isAdmin: userData?.isAdmin || false,
+          phone: userData?.phone || simplifiedUser.phoneNumber || null,
         } as unknown as User; 
         
         console.log("🚀 ~ fetchUserData ~ enhancedUser:", enhancedUser)
@@ -124,7 +127,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       },
       username: (user as User).username,
       favoriteLessons: (user as User).favoriteLessons,
-      isAdmin: (user as User).isAdmin
+      isAdmin: (user as User).isAdmin,
+      phone: (user as User).phone ?? user.phoneNumber
     };
   };
 

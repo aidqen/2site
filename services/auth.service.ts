@@ -5,6 +5,7 @@ import {
     FacebookAuthProvider,
     User as FirebaseUser,
     GoogleAuthProvider,
+    sendPasswordResetEmail,
     signInWithCredential,
     signInWithEmailAndPassword,
     signOut,
@@ -111,6 +112,33 @@ export class AuthService {
           break;
       }
       
+      return { success: false, error: errorMessage };
+    }
+  }
+
+  // Password reset via email
+  static async sendPasswordReset(email: string): Promise<{ success: boolean; error?: string }> {
+    try {
+      await sendPasswordResetEmail(auth, email, {
+        // Use your Firebase hosting/auth domain so most email clients render a clickable HTTPS link
+        url: "https://dafna-caspi.firebaseapp.com",
+        handleCodeInApp: false,
+      });
+      return { success: true };
+    } catch (error: any) {
+      console.error("Password reset error:", error);
+      let errorMessage = "Failed to send password reset email.";
+      switch (error.code) {
+        case "auth/invalid-email":
+          errorMessage = "Invalid email address.";
+          break;
+        case "auth/user-not-found":
+          errorMessage = "No account found with this email address.";
+          break;
+        case "auth/too-many-requests":
+          errorMessage = "Too many requests. Try again later.";
+          break;
+      }
       return { success: false, error: errorMessage };
     }
   }

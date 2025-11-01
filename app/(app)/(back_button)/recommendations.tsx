@@ -31,7 +31,7 @@ export default function RecommendationsPage() {
     return (
         <ScrollView
             className="flex-1"
-            contentContainerStyle={{ paddingBottom: 80 }}
+            contentContainerStyle={{ paddingBottom: 200 }}
             showsVerticalScrollIndicator={false}
         >
             {/* Hero Image with Gradient Overlay */}

@@ -97,7 +97,7 @@ export default function CategoryDetails() {
   }
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-white" style={{ paddingBottom: 600  }}>
       <EditButton onPress={routeToEdit} />
       <Stack.Screen
         options={{

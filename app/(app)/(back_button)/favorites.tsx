@@ -21,7 +21,7 @@ export default function FavoriteLessons() {
     // }, [])
 
     return (
-        <SafeAreaView className="h-full bg-white pt-6 pb-10">
+        <SafeAreaView className="h-full bg-white pt-6 pb-10" style={{ paddingBottom: 200 }}>
             <PageContainer
                 title="מועדפים"
                 description="הגיל לא עוצר את מי שממשיך לזוז"

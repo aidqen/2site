@@ -1,23 +1,29 @@
 import { AuthButton } from '@/components/auth/AuthButton';
 import { AuthInput } from '@/components/auth/AuthInput';
 import { colors } from '@/constants/styles';
+import { AuthService } from '@/services/auth.service';
 import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+
 export default function ForgotPasswordScreen() {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSendCode = () => {
+  const handleSendCode = async () => {
+    if (!email) return;
     setIsLoading(true);
-    // Simulate API call to send verification code
-    setTimeout(() => {
-      setIsLoading(false);
-      router.push('/auth/verify-otp');
-    }, 1500);
+    const result = await AuthService.sendPasswordReset(email.trim());
+    setIsLoading(false);
+    if (result.success) {
+      Alert.alert('נשלח', 'שלחנו אליך אימייל לאיפוס הסיסמה. בדוק/י גם בספאם.');
+      router.push('/auth/password-success');
+    } else {
+      Alert.alert('שגיאה', result.error || 'שליחת מייל איפוס נכשלה');
+    }
   };
 
   return (
@@ -47,7 +53,7 @@ export default function ForgotPasswordScreen() {
           />
           
           <AuthButton
-            title="לקבלת קוד"
+            title="שליחת קישור איפוס"
             onPress={handleSendCode}
             isLoading={isLoading}
             className="mt-6"

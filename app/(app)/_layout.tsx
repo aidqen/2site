@@ -1,10 +1,11 @@
 // app/(app)/_layout.tsx
 import Footer from "@/components/Footer";
 import { Stack } from "expo-router";
+import { View } from "react-native";
 
 function AppLayout() {
   return (
-    <>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
       <Stack
         screenOptions={{
           headerShown: false,
@@ -21,7 +22,7 @@ function AppLayout() {
 
       {/* your persistent footer */}
       <Footer />
-    </>
+    </View>
   );
 }
 

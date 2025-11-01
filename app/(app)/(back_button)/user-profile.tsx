@@ -7,7 +7,7 @@ import { auth, db } from "@/lib/firebase";
 import { Ionicons } from "@expo/vector-icons";
 import { Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { updateEmail } from "firebase/auth";
+import { updateEmail, updatePassword } from "firebase/auth";
 import { doc, updateDoc } from "firebase/firestore";
 import React, { useEffect, useState } from "react";
 import { Alert, Text, TouchableOpacity, View } from "react-native";
@@ -22,7 +22,7 @@ export default function UserProfilePage() {
     email: user?.email || '',
     password: '',
     confirmPassword: '',
-    phone: user?.phoneNumber || ''
+    phone: (user as any)?.phone || user?.phoneNumber || ''
   });
   const [loading, setLoading] = useState(false);
 
@@ -34,7 +34,7 @@ export default function UserProfilePage() {
         email: user.email || '',
         password: '',
         confirmPassword: '',
-        phone: user.phoneNumber || ''
+        phone: (user as any).phone || user.phoneNumber || ''
       });
     }
   }, [user]);
@@ -62,6 +62,10 @@ export default function UserProfilePage() {
       Alert.alert("שגיאה", "הסיסמאות אינן תואמות");
       return;
     }
+    if (formData.password && formData.password.length < 6) {
+      Alert.alert("שגיאה", "הסיסמא חייבת להכיל לפחות 6 תווים");
+      return;
+    }
 
     setLoading(true);
     
@@ -83,8 +87,31 @@ export default function UserProfilePage() {
 
       // Update email if changed
       if (formData.email !== user?.email) {
-        await updateEmail(currentUser, formData.email);
+        try {
+          await updateEmail(currentUser, formData.email);
+        } catch (err: any) {
+          console.error('Error updating email:', err);
+          if (err?.code === 'auth/requires-recent-login') {
+            Alert.alert("שגיאה", "נדרש להתחבר שוב כדי לעדכן אימייל");
+            throw err;
+          }
+          throw err;
+        }
         updateData.email = formData.email;
+      }
+
+      // Update password if provided
+      if (formData.password) {
+        try {
+          await updatePassword(currentUser, formData.password);
+        } catch (err: any) {
+          console.error('Error updating password:', err);
+          if (err?.code === 'auth/requires-recent-login') {
+            Alert.alert("שגיאה", "נדרש להתחבר שוב כדי לעדכן סיסמא");
+            throw err;
+          }
+          throw err;
+        }
       }
 
       await updateDoc(userDocRef, updateData);
@@ -109,7 +136,7 @@ export default function UserProfilePage() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-white" style={{ paddingBottom: 200 }}>
       <StatusBar style="dark" />
       <Stack.Screen options={{ headerShown: false }} />
 
