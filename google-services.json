@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:940099451051:android:e752daeea4456a3cfddfee",
         "android_client_info": {
-          "package_name": "com.dafnacaspi.yogapilates"
+          "package_name": "com.active60.yogapilates"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "940099451051-a6foi88hamfm9ppss0k8tcn0fke1gs2o.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.dafnacaspi.yogapilates",
+            "package_name": "com.active60.yogapilates",
             "certificate_hash": "c589f5f5797a2e45093becc7e23a01e1468feed0"
           }
         },
@@ -25,7 +25,7 @@
           "client_id": "940099451051-c720355h4ches6637drlfmarosiareml.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.dafnacaspi.yogapilates",
+            "package_name": "com.active60.yogapilates",
             "certificate_hash": "87d55c39da1a8889bb2cce4ea356eb861bd8d74a"
           }
         },
@@ -33,7 +33,7 @@
           "client_id": "940099451051-mgluta7ra51cn45segrn4ktojnnlao38.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.dafnacaspi.yogapilates",
+            "package_name": "com.active60.yogapilates",
             "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
           }
         },

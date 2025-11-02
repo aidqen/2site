@@ -1,4 +1,4 @@
-package com.dafnacaspi.yogapilates
+package com.active60.yogapilates
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build

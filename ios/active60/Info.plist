@@ -28,7 +28,7 @@
         <key>CFBundleURLSchemes</key>
         <array>
           <string>tosite</string>
-          <string>com.dafnacaspi.yogapilates</string>
+          <string>com.active60.yogapilates</string>
         </array>
       </dict>
       <dict>

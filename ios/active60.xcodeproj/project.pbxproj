@@ -8,28 +8,28 @@
 
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		206BB299309E479F9FBAD75F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 011A83F32CAF49CF8BBD7105 /* GoogleService-Info.plist */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		58C8410296A8EE4210CCA72F /* Pods_active60.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2DA20875AE40ABEB52D2809 /* Pods_active60.framework */; };
-		58F0665F32B81B0488702520 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 976D1162EA720BA0F000DD5D /* ExpoModulesProvider.swift */; };
+		77CE8AF02D4ED2B45EC28EFD /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9E731E2F514A512C4B5D0D /* ExpoModulesProvider.swift */; };
+		A7ACEB352482B0125E053847 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D8C536DE8ED8D2A57C70938F /* PrivacyInfo.xcprivacy */; };
+		B0F9A530E6924ECC85959B55 /* Pods_active60.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0430C26BDF144C4CFB69C78E /* Pods_active60.framework */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		D2FF76912A0C6F005A8B15DF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF381F408953432E32CDB4EB /* PrivacyInfo.xcprivacy */; };
+		D75B5DFFDEF5462FB7D54BA1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2840BCA8A2BC46A9B5A395D6 /* GoogleService-Info.plist */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		011A83F32CAF49CF8BBD7105 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "active60/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		0430C26BDF144C4CFB69C78E /* Pods_active60.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_active60.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* active60.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = active60.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = active60/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = active60/Info.plist; sourceTree = "<group>"; };
-		7F26BB61777DA8D032899150 /* Pods-active60.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-active60.release.xcconfig"; path = "Target Support Files/Pods-active60/Pods-active60.release.xcconfig"; sourceTree = "<group>"; };
-		825F37F8262384F905D7CE4F /* Pods-active60.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-active60.debug.xcconfig"; path = "Target Support Files/Pods-active60/Pods-active60.debug.xcconfig"; sourceTree = "<group>"; };
-		976D1162EA720BA0F000DD5D /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-active60/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		2840BCA8A2BC46A9B5A395D6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "active60/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		2D9E731E2F514A512C4B5D0D /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-active60/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		763D692B73563BB1F5D2AA48 /* Pods-active60.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-active60.debug.xcconfig"; path = "Target Support Files/Pods-active60/Pods-active60.debug.xcconfig"; sourceTree = "<group>"; };
+		94CEEEBDFF896312954292B9 /* Pods-active60.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-active60.release.xcconfig"; path = "Target Support Files/Pods-active60/Pods-active60.release.xcconfig"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = active60/SplashScreen.storyboard; sourceTree = "<group>"; };
-		B2DA20875AE40ABEB52D2809 /* Pods_active60.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_active60.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		D8C536DE8ED8D2A57C70938F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = active60/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		EF381F408953432E32CDB4EB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = active60/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = active60/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* active60-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "active60-Bridging-Header.h"; path = "active60/active60-Bridging-Header.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -39,7 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				58C8410296A8EE4210CCA72F /* Pods_active60.framework in Frameworks */,
+				B0F9A530E6924ECC85959B55 /* Pods_active60.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -55,8 +55,8 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				011A83F32CAF49CF8BBD7105 /* GoogleService-Info.plist */,
-				EF381F408953432E32CDB4EB /* PrivacyInfo.xcprivacy */,
+				2840BCA8A2BC46A9B5A395D6 /* GoogleService-Info.plist */,
+				D8C536DE8ED8D2A57C70938F /* PrivacyInfo.xcprivacy */,
 			);
 			name = active60;
 			sourceTree = "<group>";
@@ -65,25 +65,19 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				B2DA20875AE40ABEB52D2809 /* Pods_active60.framework */,
+				0430C26BDF144C4CFB69C78E /* Pods_active60.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		32AFB8AFD7B647728AEB96A0 /* ExpoModulesProviders */ = {
+		7468A62B169E24A483AB335A /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				820BFD5C7A04465CDF74EEF6 /* active60 */,
+				763D692B73563BB1F5D2AA48 /* Pods-active60.debug.xcconfig */,
+				94CEEEBDFF896312954292B9 /* Pods-active60.release.xcconfig */,
 			);
-			name = ExpoModulesProviders;
-			sourceTree = "<group>";
-		};
-		820BFD5C7A04465CDF74EEF6 /* active60 */ = {
-			isa = PBXGroup;
-			children = (
-				976D1162EA720BA0F000DD5D /* ExpoModulesProvider.swift */,
-			);
-			name = active60;
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -100,8 +94,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				A836D5E618C8F94AADA31E56 /* Pods */,
-				32AFB8AFD7B647728AEB96A0 /* ExpoModulesProviders */,
+				7468A62B169E24A483AB335A /* Pods */,
+				C863310A7324954F86AFFF97 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -116,14 +110,12 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A836D5E618C8F94AADA31E56 /* Pods */ = {
+		9E26FF1A1AB297867FD3F8D1 /* active60 */ = {
 			isa = PBXGroup;
 			children = (
-				825F37F8262384F905D7CE4F /* Pods-active60.debug.xcconfig */,
-				7F26BB61777DA8D032899150 /* Pods-active60.release.xcconfig */,
+				2D9E731E2F514A512C4B5D0D /* ExpoModulesProvider.swift */,
 			);
-			name = Pods;
-			path = Pods;
+			name = active60;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -135,6 +127,14 @@
 			path = active60/Supporting;
 			sourceTree = "<group>";
 		};
+		C863310A7324954F86AFFF97 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				9E26FF1A1AB297867FD3F8D1 /* active60 */,
+			);
+			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -143,15 +143,15 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "active60" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				8960F8D5319571AA75D50CDE /* [Expo] Configure project */,
+				3E63DEE8DE27561B42197226 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				A755C80AB96EDC0EFBFEAED9 /* [CP] Embed Pods Frameworks */,
-				7370EFF670DFB8B9B14FD02A /* [CP-User] [RNFB] Core Configuration */,
-				32C413D271BE233303187414 /* [CP-User] [RNFB] Crashlytics Configuration */,
+				B654C82C84FBE1529D95369C /* [CP] Embed Pods Frameworks */,
+				70F75E57AA9C060813835AC4 /* [CP-User] [RNFB] Core Configuration */,
+				FCC8A8FB54BC93620C5448ED /* [CP-User] [RNFB] Crashlytics Configuration */,
 			);
 			buildRules = (
 			);
@@ -201,8 +201,8 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				206BB299309E479F9FBAD75F /* GoogleService-Info.plist in Resources */,
-				D2FF76912A0C6F005A8B15DF /* PrivacyInfo.xcprivacy in Resources */,
+				D75B5DFFDEF5462FB7D54BA1 /* GoogleService-Info.plist in Resources */,
+				A7ACEB352482B0125E053847 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,21 +246,26 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		32C413D271BE233303187414 /* [CP-User] [RNFB] Crashlytics Configuration */ = {
+		3E63DEE8DE27561B42197226 /* [Expo] Configure project */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputPaths = (
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
-				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			inputFileListPaths = (
 			);
-			name = "[CP-User] [RNFB] Crashlytics Configuration";
+			inputPaths = (
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\nif [[ ${PODS_ROOT} ]]; then\n  echo \"info: Exec FirebaseCrashlytics Run from Pods\"\n  \"${PODS_ROOT}/FirebaseCrashlytics/run\"\nelse\n  echo \"info: Exec FirebaseCrashlytics Run from framework\"\n  \"${PROJECT_DIR}/FirebaseCrashlytics.framework/run\"\nfi\n";
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-active60/expo-configure-project.sh\"\n";
 		};
-		7370EFF670DFB8B9B14FD02A /* [CP-User] [RNFB] Core Configuration */ = {
+		70F75E57AA9C060813835AC4 /* [CP-User] [RNFB] Core Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -387,26 +392,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-active60/Pods-active60-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		8960F8D5319571AA75D50CDE /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-active60/expo-configure-project.sh\"\n";
-		};
-		A755C80AB96EDC0EFBFEAED9 /* [CP] Embed Pods Frameworks */ = {
+		B654C82C84FBE1529D95369C /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -436,6 +422,20 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-active60/Pods-active60-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		FCC8A8FB54BC93620C5448ED /* [CP-User] [RNFB] Crashlytics Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNFB] Crashlytics Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\nif [[ ${PODS_ROOT} ]]; then\n  echo \"info: Exec FirebaseCrashlytics Run from Pods\"\n  \"${PODS_ROOT}/FirebaseCrashlytics/run\"\nelse\n  echo \"info: Exec FirebaseCrashlytics Run from framework\"\n  \"${PROJECT_DIR}/FirebaseCrashlytics.framework/run\"\nfi\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -444,7 +444,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				58F0665F32B81B0488702520 /* ExpoModulesProvider.swift in Sources */,
+				77CE8AF02D4ED2B45EC28EFD /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -453,7 +453,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 825F37F8262384F905D7CE4F /* Pods-active60.debug.xcconfig */;
+			baseConfigurationReference = 763D692B73563BB1F5D2AA48 /* Pods-active60.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -477,7 +477,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.dafnacaspi.yogapilates;
+				PRODUCT_BUNDLE_IDENTIFIER = com.active60.yogapilates;
 				PRODUCT_NAME = active60;
 				SWIFT_OBJC_BRIDGING_HEADER = "active60/active60-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -489,7 +489,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7F26BB61777DA8D032899150 /* Pods-active60.release.xcconfig */;
+			baseConfigurationReference = 94CEEEBDFF896312954292B9 /* Pods-active60.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -508,7 +508,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.dafnacaspi.yogapilates;
+				PRODUCT_BUNDLE_IDENTIFIER = com.active60.yogapilates;
 				PRODUCT_NAME = active60;
 				SWIFT_OBJC_BRIDGING_HEADER = "active60/active60-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

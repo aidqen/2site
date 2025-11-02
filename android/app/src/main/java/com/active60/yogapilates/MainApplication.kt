@@ -1,4 +1,4 @@
-package com.dafnacaspi.yogapilates
+package com.active60.yogapilates
 
 import android.app.Application
 import android.content.res.Configuration
