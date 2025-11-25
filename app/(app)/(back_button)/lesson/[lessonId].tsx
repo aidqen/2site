@@ -7,8 +7,8 @@ import { FavoriteLesson, Lesson } from "@/types";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
-import CastContext, { CastState, useCastState } from "react-native-google-cast";
+import { Alert, Image, PermissionsAndroid, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import GoogleCast, { CastButton, CastState, MediaStreamType, useCastState } from "react-native-google-cast";
 import Orientation from 'react-native-orientation-locker';
 import Video, { VideoRef } from "react-native-video";
 import { useSelector } from "react-redux";
@@ -48,6 +48,34 @@ export default function LessonPage() {
     useEffect(() => {
         play()
     }, [client])
+
+    // Proactively initialize discovery and observe cast state changes
+    useEffect(() => {
+        let sub: { remove: () => void } | undefined;
+        (async () => {
+            try {
+                const currentState = await GoogleCast.getCastState?.();
+                console.log('CAST getCastState:', currentState);
+            } catch (e) {
+                console.log('CAST getCastState error:', e);
+            }
+            try {
+                const maybeSub = GoogleCast.onCastStateChanged?.((state) => {
+                    console.log('CAST onCastStateChanged:', state);
+                });
+                if (maybeSub && typeof (maybeSub as any).remove === 'function') {
+                    sub = maybeSub as any;
+                }
+            } catch (e) {
+                console.log('CAST onCastStateChanged error:', e);
+            }
+        })();
+        return () => {
+            try {
+                sub?.remove();
+            } catch {}
+        };
+    }, []);
 
     const play = async () => {
         if (castState === CastState.CONNECTED && client && lesson && lesson.videoUrl) {
@@ -130,15 +158,54 @@ export default function LessonPage() {
           console.log('CAST lessonId:', lessonId);
           console.log('CAST lesson?.videoUrl:', lesson?.videoUrl);
 
+          // Android: ensure discovery permissions
+          if (Platform.OS === 'android') {
+            try {
+              if (Platform.Version >= 33) {
+                const granted = await PermissionsAndroid.request(
+                  // @ts-ignore - RN may not yet type this on older versions
+                  (PermissionsAndroid as any).PERMISSIONS.NEARBY_WIFI_DEVICES
+                );
+                console.log('CAST permission NEARBY_WIFI_DEVICES:', granted);
+                if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+                  Alert.alert('Permission required', 'Nearby Wi‑Fi permission is needed to discover Cast devices.');
+                  return;
+                }
+              } else {
+                const granted = await PermissionsAndroid.request(
+                  PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
+                );
+                console.log('CAST permission ACCESS_FINE_LOCATION:', granted);
+                if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+                  Alert.alert('Permission required', 'Location permission is needed to discover Cast devices.');
+                  return;
+                }
+              }
+            } catch (permErr) {
+              console.warn('CAST permission error:', permErr);
+            }
+          }
+
           if (!lesson?.videoUrl) {
             console.warn('CAST abort: no lesson.videoUrl');
             Alert.alert('Error', 'Video URL is missing');
             return;
           }
 
+          // Ensure connection or show device chooser
           if (!client) {
             console.log('CAST: no client, opening Cast dialog…');
-            const shown = await CastContext.showCastDialog();
+            // If no devices are available, avoid popping an empty dialog
+            const currentState = (await GoogleCast.getCastState?.()) ?? castState;
+            if (currentState === CastState.NO_DEVICES_AVAILABLE) {
+              Alert.alert(
+                'No device found',
+                'No Chromecast found. Ensure phone and Chromecast are on the same Wi‑Fi.'
+              );
+              return;
+            }
+            // On some devices, state may be null briefly; try showing dialog anyway
+            const shown = await GoogleCast.showCastDialog();
             console.log('CAST dialog shown:', shown);
             if (!shown) {
               Alert.alert(
@@ -149,13 +216,21 @@ export default function LessonPage() {
             return;
           }
 
-          console.log('CAST: client available, resolving storage URL…');
-          const videoUrl = await getStorageDownloadUrl(lesson.videoUrl);
+          console.log('CAST: client available, preparing media info…');
+          const videoUrl = mediaState.videoUri || await getStorageDownloadUrl(lesson.videoUrl);
+          const imageUrl = mediaState.imageUri || (lesson.imgUrl ? await getStorageDownloadUrl(lesson.imgUrl) : undefined);
           console.log('CAST resolved videoUrl:', videoUrl);
 
           const mediaInfo = {
             contentUrl: videoUrl,
             contentType: 'video/mp4',
+            streamType: MediaStreamType.BUFFERED,
+            metadata: {
+              type: 'generic',
+              title: lesson?.name || 'Casting from RN App',
+              subtitle: lesson?.description || 'Video',
+              images: imageUrl ? [{ url: imageUrl }] : undefined,
+            },
           } as const;
 
           console.log('CAST loading media with mediaInfo:', mediaInfo);
@@ -321,6 +396,8 @@ export default function LessonPage() {
 
             <View className="mb-6">
                 <View className="relative rounded-lg overflow-hidden">
+                    {/* Hidden CastButton to ensure discovery initializes */}
+                    <CastButton style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} />
                     <Video
                         ref={videoRef}
                         allowsExternalPlayback
@@ -376,7 +453,7 @@ export default function LessonPage() {
                         className="text-white text-center font-bold text-[23px]"
                         style={{ fontFamily: "IBMPlexSansHebrew-SemiBold" }}
                     >
-                        להקרנה במסך גדול
+                        להקרנה במסך גדול 
                     </Text>
                 </TouchableOpacity>
 

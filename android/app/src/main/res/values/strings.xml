@@ -6,4 +6,5 @@
   <string name="fb_login_protocol_scheme">fb1407444894038978</string>
   <string name="expo_splash_screen_resize_mode" translatable="false">contain</string>
   <string name="expo_splash_screen_status_bar_translucent" translatable="false">false</string>
+  <string name="cast_app_id">CC1AD845</string>
 </resources>

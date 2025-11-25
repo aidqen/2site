@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function LoginScreen() {
   const router = useRouter();
   const [email, setEmail] = useState(__DEV__? "test112233@gmail.com": "");
-  const [password, setPassword] = useState(__DEV__? "Test@1122" : "");
+  const [password, setPassword] = useState(__DEV__? "Test@112233" : "");
   const [loading, setLoading] = useState(false);
   // const auth =
 
